@@ -1,0 +1,21 @@
+# Your own room with the hardware you have. Measure positions with a tape (metres, origin at a
+# floor corner, x along one wall, y along the other, z up). Edit and run:
+#   tarang serve --config configs/home_pi.yaml --host 0.0.0.0
+name: home-room
+room: {width: 4.0, depth: 3.5, height: 2.6, obstacles: []}
+nodes:
+  - {id: router, kind: wifi, position: [0.3, 3.2, 1.8]}   # transmitter you sniff (ping it from the iPhone)
+  - {id: pi3b,   kind: wifi, position: [3.7, 0.3, 0.8]}
+  - {id: pi5,    kind: wifi, position: [0.3, 0.3, 0.8]}
+  # - {id: radar1, kind: radar, position: [2.0, 0.05, 1.2], yaw_deg: 90}   # TI IWR6843 when you have it
+  # - {id: lte,    kind: cellular, position: [2.0, 1.7, 1.0]}               # RTL-SDR
+links:
+  - {id: router-pi3b, tx: router, rx: pi3b}
+  - {id: router-pi5,  tx: router, rx: pi5}
+radio: {center_freq_hz: 5.18e9, bandwidth_hz: 80e6, n_subcarriers: 256, packet_rate_hz: 100}
+sources:
+  # nexmon_agent.py on each Pi sends "--node pi3b" / "--node pi5"; map node id -> link id
+  - {type: udp, port: 5500, links: {pi3b: router-pi3b, pi5: router-pi5}}
+  # - {type: ti_radar, sensor_id: radar1, data_port: COM5, cli_port: COM4, cfg_file: configs/iwr6843_people.cfg}
+  # - {type: cellular_sdr, sensor_id: lte, center_freq_hz: 739e6}
+# pose_model: models/pose_diffusion.pt    # only used for sources whose CSI matches the model (MM-Fi: 3x114)

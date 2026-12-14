@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tarang"
+version = "1.0.0"
+description = "Tarang: radio-only 3D scene sensing (WiFi CSI, mmWave radar, passive cellular) with a live 3D dashboard"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.23",
+  "scipy>=1.9",
+  "pyyaml>=6",
+  "fastapi>=0.100",
+  "uvicorn>=0.22",
+  "websockets>=11",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.0"]
+hardware = ["pyserial>=3.5", "pyrtlsdr>=0.3"]
+dev = ["pytest>=7", "httpx>=0.24"]
+all = ["torch>=2.0", "pyserial>=3.5", "pyrtlsdr>=0.3", "pytest>=7", "httpx>=0.24"]
+
+[project.scripts]
+tarang = "tarang.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tarang*"]
+
+[tool.setuptools.package-data]
+tarang = ["dashboard/*", "dashboard/vendor/three/*", "dashboard/vendor/three/addons/controls/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

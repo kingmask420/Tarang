@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+data/
+recordings/
+*.cu8
+*.pcap
+*.jsonl.gz
+models/*.pt
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,24 @@
+{
+  "n": 19899,
+  "mpjpe_mm": 180.10877990722656,
+  "pa_mpjpe_mm": 110.05347442626953,
+  "pck@50mm": 0.13804713804713806,
+  "pck@100mm": 0.3617858420316717,
+  "pck@150mm": 0.5395541602740901,
+  "mean_pose_mpjpe_mm": 206.86721801757812,
+  "min_of_k_mpjpe_mm": 170.34274291992188,
+  "mean_sample_mpjpe_mm": 264.40338134765625,
+  "spread_mm": 104.93262481689453,
+  "spread_error_spearman": 0.27836290556490106,
+  "coverage_2sigma": 0.8944217317058991,
+  "model": "diffusion",
+  "epochs": 15,
+  "best_val_mpjpe_mm": 166.54214477539062,
+  "protocol": "in_env",
+  "train_envs": [
+    "E01"
+  ],
+  "test_envs": [
+    "E01"
+  ]
+}

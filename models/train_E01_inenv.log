@@ -1,0 +1,41 @@
+device=cpu model=diffusion params=3.53M train=54351 val=5940 test=19899
+epoch   1 loss 1.4172  val MPJPE   176.0 mm  (66s)
+epoch   2 loss 0.9493  val MPJPE   169.3 mm  (64s)
+epoch   3 loss 0.8089  val MPJPE   166.5 mm  (100s)
+epoch   4 loss 0.7312  val MPJPE   171.8 mm  (141s)
+epoch   5 loss 0.6683  val MPJPE   178.5 mm  (66s)
+epoch   6 loss 0.6186  val MPJPE   174.7 mm  (243s)
+epoch   7 loss 0.5743  val MPJPE   182.6 mm  (80s)
+epoch   8 loss 0.5430  val MPJPE   174.1 mm  (61s)
+epoch   9 loss 0.5115  val MPJPE   182.8 mm  (63s)
+epoch  10 loss 0.4857  val MPJPE   184.1 mm  (68s)
+epoch  11 loss 0.4617  val MPJPE   177.9 mm  (65s)
+epoch  12 loss 0.4384  val MPJPE   182.2 mm  (67s)
+epoch  13 loss 0.4219  val MPJPE   180.6 mm  (67s)
+epoch  14 loss 0.4088  val MPJPE   181.4 mm  (65s)
+epoch  15 loss 0.4051  val MPJPE   181.4 mm  (64s)
+{
+  "n": 19899,
+  "mpjpe_mm": 180.10877990722656,
+  "pa_mpjpe_mm": 110.05347442626953,
+  "pck@50mm": 0.13804713804713806,
+  "pck@100mm": 0.3617858420316717,
+  "pck@150mm": 0.5395541602740901,
+  "mean_pose_mpjpe_mm": 206.86721801757812,
+  "min_of_k_mpjpe_mm": 170.34274291992188,
+  "mean_sample_mpjpe_mm": 264.40338134765625,
+  "spread_mm": 104.93262481689453,
+  "spread_error_spearman": 0.27836290556490106,
+  "coverage_2sigma": 0.8944217317058991,
+  "model": "diffusion",
+  "epochs": 15,
+  "best_val_mpjpe_mm": 166.54214477539062,
+  "protocol": "in_env",
+  "train_envs": [
+    "E01"
+  ],
+  "test_envs": [
+    "E01"
+  ]
+}
+saved /home/claude/models/pose_diffusion_E01_inenv.pt

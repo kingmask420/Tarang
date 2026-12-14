@@ -1,0 +1,19 @@
+# Fully simulated demo: 5 x 4 m room, 4 WiFi nodes (6 links), one radar, one passive SDR.
+name: demo-room
+room: {width: 5.0, depth: 4.0, height: 2.7, obstacles: [[3.2, 2.6, 4.4, 2.6]]}
+nodes:
+  - {id: pi3b,   kind: wifi, position: [0.2, 0.2, 1.0]}
+  - {id: pi5,    kind: wifi, position: [4.8, 0.2, 1.0]}
+  - {id: esp1,   kind: wifi, position: [4.8, 3.8, 1.0]}
+  - {id: router, kind: wifi, position: [0.2, 3.8, 1.0]}
+  - {id: radar1, kind: radar, position: [2.5, 0.05, 1.2], yaw_deg: 90}
+  - {id: lte,    kind: cellular, position: [2.5, 2.0, 2.5]}
+links:
+  - {id: router-pi3b, tx: router, rx: pi3b}
+  - {id: router-pi5,  tx: router, rx: pi5}
+  - {id: router-esp1, tx: router, rx: esp1}
+  - {id: pi3b-pi5,    tx: pi3b,   rx: pi5}
+  - {id: pi3b-esp1,   tx: pi3b,   rx: esp1}
+  - {id: pi5-esp1,    tx: pi5,    rx: esp1}
+sources:
+  - {type: simulator, people: 2, radar: true, cellular: true, lte: true}

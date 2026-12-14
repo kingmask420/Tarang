@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarang · radio-only 3D scene</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/static/vendor/three/three.module.js",
+  "three/addons/": "/static/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <div class="brand">Tarang <span class="sub">radio-only 3D scene</span></div>
+  <div id="prov" class="badges"></div>
+  <div class="spacer"></div>
+  <div id="conn" class="pill off">connecting…</div>
+</header>
+<main>
+  <section class="scene-wrap">
+    <div id="scene"></div>
+    <div class="legend">
+      <span><i class="sw node-wifi"></i>WiFi node</span><span><i class="sw node-radar"></i>radar</span>
+      <span><i class="sw node-cell"></i>cellular</span><span><i class="sw track"></i>tracked person</span>
+      <span><i class="sw truth"></i>sim truth</span><span><i class="sw wall-est"></i>estimated wall</span>
+      <span><i class="sw occ"></i>occupancy (WiFi evidence is coarse)</span><span><i class="sw lk-m"></i>link sees motion</span><span><i class="sw unk"></i>no coverage</span>
+    </div>
+    <div class="scene-ctl">
+      <label><input type="checkbox" id="tgl-occ" checked> occupancy</label>
+      <label><input type="checkbox" id="tgl-radar" checked> radar points</label>
+      <label><input type="checkbox" id="tgl-truth" checked> sim truth</label>
+      <label><input type="checkbox" id="tgl-links" checked> links</label>
+    </div>
+  </section>
+  <aside>
+    <div class="cards">
+      <div class="card"><div class="k">Presence</div><div class="v" id="c-pres">–</div><div class="s" id="c-pres-s"></div></div>
+      <div class="card"><div class="k">Motion</div><div class="v" id="c-mot">–</div><div class="s">x noise floor</div></div>
+      <div class="card"><div class="k">People tracked</div><div class="v" id="c-ppl">–</div><div class="s" id="c-ppl-s"></div></div>
+      <div class="card"><div class="k">Breathing</div><div class="v" id="c-br">–</div><div class="s" id="c-br-s"></div></div>
+      <div class="card"><div class="k">Heart <em>exp.</em></div><div class="v" id="c-hr">–</div><div class="s" id="c-hr-s"></div></div>
+      <div class="card"><div class="k">Cellular</div><div class="v" id="c-cell">–</div><div class="s" id="c-cell-s"></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>CSI · <b id="csi-link">–</b></span><select id="link-sel"></select></div>
+      <div class="row2">
+        <div><div class="cap">Amplitude (time ↓ × subcarrier →)</div><canvas id="cv-heat" width="320" height="140"></canvas></div>
+        <div><div class="cap">Power-delay profile (path length, m)</div><canvas id="cv-pdp" width="320" height="140"></canvas></div>
+      </div>
+      <div class="cap">Doppler (path-length rate, m/s · last 3 s)</div><canvas id="cv-dop" width="660" height="110"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>3D pose</span><span id="pose-info" class="muted"></span></div>
+      <div class="row2">
+        <div><div class="cap">front (x–y)</div><canvas id="cv-pose-f" width="320" height="220"></canvas></div>
+        <div><div class="cap">side (z–y)</div><canvas id="cv-pose-s" width="320" height="220"></canvas></div>
+      </div>
+      <div class="cap" id="pose-legend"><i class="sw pred"></i>model estimate <i class="sw hyp"></i>hypotheses <i class="sw gt"></i>ground truth</div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Cellular (passive)</span><span id="cell-info" class="muted"></span></div>
+      <div class="row2">
+        <div><div class="cap">received power (dBFS)</div><canvas id="cv-cell-p" width="320" height="110"></canvas></div>
+        <div><div class="cap">fluctuation Doppler</div><canvas id="cv-cell-d" width="320" height="110"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Links</span></div>
+      <table id="links"><thead><tr><th>link</th><th>grid</th><th>Hz</th><th>motion</th><th>presence</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><span>Control</span></div>
+      <div class="ctl">
+        <button id="b-cal" title="Use the last minutes as the empty-room baseline">Calibrate (room empty)</button>
+        <button id="b-rec">Start recording</button>
+        <span id="rec-info" class="muted"></span>
+      </div>
+      <details><summary>Sources</summary>
+        <div id="sources" class="mono"></div>
+        <textarea id="src-spec" rows="3">{"type": "udp", "port": 5500, "links": {"pi3b": "router-pi3b", "pi5": "router-pi5"}}</textarea>
+        <button id="b-add">Start source</button> <span id="src-msg" class="muted"></span>
+      </details>
+    </div>
+  </aside>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

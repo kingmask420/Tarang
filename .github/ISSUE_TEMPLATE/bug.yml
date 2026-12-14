@@ -1,0 +1,11 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened, description: "Command you ran, what you expected, what you got (paste the error)."}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Environment, placeholder: "Windows 11 / Python 3.12 / Pi 5 + Nexmon / RTL-SDR V4 ..."}
+  - type: textarea
+    attributes: {label: Data, description: "If you can, attach a short recording (tarang record) or pcap/cu8 that reproduces it."}

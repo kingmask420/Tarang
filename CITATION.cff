@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Tarang: open radio-only scene sensing with WiFi CSI, passive cellular (LTE) and mmWave radar"
+message: "If you use Tarang, please cite it with these metadata."
+type: software
+license: MIT
+repository-code: "https://github.com/kingmask420/tarang"
+authors:
+  - name: "Tarang contributors"
+keywords: [wifi-sensing, channel-state-information, ISAC, LTE, passive-sensing, human-pose, diffusion-models, raspberry-pi]

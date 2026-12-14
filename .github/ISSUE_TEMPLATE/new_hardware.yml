@@ -1,0 +1,15 @@
+name: New sensor / hardware support
+description: Propose a source plugin (CSI chip, radar, SDR, UWB...)
+labels: [hardware, good first issue]
+body:
+  - type: input
+    attributes: {label: Device, placeholder: "e.g. Intel AX210 + PicoScenes, Infineon BGT60, HackRF for 5G SSB"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Output format, description: "Link to the data format / driver docs; sample capture if you have one."}
+  - type: checkboxes
+    attributes:
+      label: I can help
+      options:
+        - label: I own this hardware and can record test data
+        - label: I can write the parser (see CONTRIBUTING.md -> Adding a source)

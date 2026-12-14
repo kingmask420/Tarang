@@ -1,0 +1,9 @@
+name: Research idea / model
+description: A new algorithm, model or experiment for the benchmark
+labels: [research]
+body:
+  - type: textarea
+    attributes: {label: Idea, description: "What you want to try and why it might beat the current baseline in BENCHMARKS.md"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Evaluation, description: "Which protocol (in-env / cross-subject / cross-env / real capture) and metric"}
