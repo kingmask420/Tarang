@@ -33,6 +33,36 @@ What the results say:
 
 Training cost: about 65 s per epoch on 2 CPU cores, 3.5 M parameters.
 
+### Diagnosis: why the cross-subject result fails (2026-12-13)
+
+Test set: E01 subjects S09–S10. Model selection uses held-out subject S08, never the test set.
+"Root-relative" means the pelvis is subtracted, so where the person stands is ignored.
+
+| Predictor | Absolute MPJPE | Root-relative MPJPE |
+|---|---|---|
+| Mean training pose (no WiFi at all) | 185 | **111** |
+| Diffusion v1 anchor (single-frame amplitude) | 190 | 122 |
+| Small transformer, per-frame standardisation | 197 | 121 |
+| + causal per-sequence normalisation of CSI | 186 | 114 |
+| + 3 frames of context | 192 | 116 |
+| Temporal smoothing of v1 predictions (15 frames) | 179 | 116 |
+| *Oracle: mean pose of the true activity* | – | *74* |
+
+Findings:
+
+1. With CSI amplitude from one room and 8 training subjects, no model we tried beats the mean
+   pose on root-relative error for unseen people. The best epoch is almost always epoch 0–2:
+   the models learn subject-specific patterns that do not transfer.
+2. Knowing only the activity would cut the error to 74 mm. A linear classifier on simple CSI
+   motion statistics recognises the activity of unseen people at 17 % per 1-second window and
+   24 % per sequence (chance: 3.7 %, 27 classes). There is some signal, but it is weak.
+3. This matches the literature: WiFi is MM-Fi's weakest modality, and recent methods that do
+   better use the CSI phase and all four environments (32 training subjects).
+
+Next experiments: add sanitised CSI phase (MM-Fi provides it), train on E01–E04 (more people),
+and a two-stage activity → pose model. Reproduce with `tools/experiments/xsubj_ablation.py` and
+`tools/experiments/har_logreg.py`.
+
 ## Scene pipeline (physics simulator, `tarang bench-sim --seconds 60 --seeds 3`)
 
 | Task | Setting | Result |
