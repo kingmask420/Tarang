@@ -4,7 +4,7 @@
 > motion, breathing and rooms, sensed from WiFi, the Airtel/Jio LTE towers your phone already
 > talks to, and mmWave radar. No cameras.
 
-[![tests](https://github.com/kingmask420/tarang/actions/workflows/ci.yml/badge.svg)](https://github.com/kingmask420/tarang/actions/workflows/ci.yml)
+[![tests](https://github.com/kingmask420/Tarang/actions/workflows/ci.yml/badge.svg)](https://github.com/kingmask420/Tarang/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 

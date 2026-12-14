@@ -8,7 +8,7 @@ You can help without any hardware. The simulator, MM-Fi replay and all tests run
 ## Set up (5 minutes)
 
 ```bash
-git clone https://github.com/kingmask420/tarang && cd tarang
+git clone https://github.com/kingmask420/Tarang && cd Tarang
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[all]"
 python -m pytest -q                                      # ~3 min, all green before you start
