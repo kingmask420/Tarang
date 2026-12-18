@@ -1,0 +1,53 @@
+{
+  "method": "twin dictionary (0.2 m grid), calibration-aware least-squares match (atom_fit)",
+  "rooms": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "overall": {
+    "median_m": 1.18,
+    "mean_m": 1.45,
+    "p90_m": 3.01,
+    "within_1m": 0.396
+  },
+  "per_room": {
+    "4": {
+      "median_m": 1.21,
+      "mean_m": 1.39,
+      "p90_m": 2.56,
+      "within_1m": 0.417,
+      "grid_points": 558,
+      "twin_minutes": 0.0
+    },
+    "9": {
+      "median_m": 1.16,
+      "mean_m": 1.43,
+      "p90_m": 2.79,
+      "within_1m": 0.383,
+      "grid_points": 480,
+      "twin_minutes": 0.0
+    },
+    "14": {
+      "median_m": 1.15,
+      "mean_m": 1.37,
+      "p90_m": 2.79,
+      "within_1m": 0.417,
+      "grid_points": 493,
+      "twin_minutes": 1.0
+    },
+    "19": {
+      "median_m": 1.32,
+      "mean_m": 1.63,
+      "p90_m": 3.54,
+      "within_1m": 0.367,
+      "grid_points": 528,
+      "twin_minutes": 0.9
+    }
+  },
+  "links": [
+    0,
+    1
+  ]
+}

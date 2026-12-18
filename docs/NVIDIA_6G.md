@@ -57,6 +57,74 @@ Tarang joined the **NVIDIA 6G Developer Program** to use **Sionna RT**, NVIDIA's
 
 **Hardware.** Development on an NVIDIA GPU (local or Colab); real captures on Raspberry Pi (Nexmon CSI), ESP32, RTL-SDR (passive LTE) and mmWave radar as in the main project.
 
+## Results so far (Dec 2026)
+
+All of this runs on a CPU (2 cores, no GPU). Code: [`sim/`](../sim/README.md).
+
+**Step 1: single-link baseline (validated against geometry).** A person walks known paths
+through a 5 × 4 m concrete room with one AP and one Pi, at 5.21 GHz and 80 MHz.
+
+| Check | 3GPP human target | box-shaped body |
+|---|---|---|
+| Shadowing when crossing line of sight | 16.1 dB, peaking 7 cm from the line, 0 dB beyond 1 m | 17.6 dB |
+| Doppler peak vs. bistatic theory (median error) | **1.2 Hz** | 12.6 Hz |
+| Doppler energy within ±3 Hz of theory | **58 %** | 6 % |
+| Peaks above 30 Hz (unphysical wall–body–wall mirror echoes) | 0 % | 17 % |
+| Echo path length vs. geometry (resolution 3.75 m) | 1.1 m | 5.4 m |
+
+**Step 2: Nexmon-format CSI.** Simulated channels pass through a chip model: noise, AGC
+jitter, random phase, timing offset and int16 output. The resulting `.pcap` files are read by
+Tarang's real Pi parser exactly (0 error) and accepted by `tarang check-pcap`. Phase
+sanitisation cuts the chip's phase error from 0.68 rad to 0.024 rad. The motion statistic
+separates walking from an empty room by 7.3× at 80 MHz, 4.1× at 40 MHz and 2.3× at 20 MHz.
+
+**Answers to our two forum questions:**
+
+1. *How to represent moving people.* Use Sionna RT 2.2's **3GPP TR 38.901 "human" sensing
+   target** (`TR38901SensingTarget`, traced by `RCSSolver`) rather than a mesh. Mesh bodies fail
+   in two ways:
+   - Flat boxes act as mirrors and create strong wall–body–wall echoes at the maximum Doppler
+     2v/λ.
+   - Smooth curved meshes return almost no specular paths, and their diffuse echoes are not
+     phase-coherent from packet to packet.
+
+   Also, don't rotate a loaded mesh with `obj.orientation`: in 2.2 its normals don't follow.
+2. *20/40/80 MHz WiFi CSI from Sionna.* Evaluate `Paths.cfr()` at **baseband** offsets
+   (subcarrier index × 312.5 kHz), not absolute frequencies; the path coefficients already carry
+   the carrier phase. Then apply a chip model (see `sim/nexmon_format.py`) to match Nexmon
+   captures.
+
+**A finding about the hardware: a person standing still is hard to locate with 1 AP + 2 Pis.**
+Commodity WiFi chips report CSI with an unknown gain, phase and timing offset per packet. To
+compare a packet with the empty room, those must be removed, and removing them also removes
+the part of the person's echo that looks like the room's static channel. At 80 MHz (3.75 m
+resolution) in a 5 m room, that is most of it.
+
+We tried, in order:
+- plain alignment
+- an alignment-free power method
+- a joint fit of gain, timing and echo, which recovers the echo's extra path length to a 1.1 m
+  median (30 % within 0.5 m)
+
+Even so, intersecting the per-receiver ellipses gives about 1.9 m median error, worse than
+guessing the room centre. Two receivers also leave a mirror ambiguity, because the two ellipses
+share the AP as a focus and usually cross twice.
+
+**Steps 4–6: benchmark in unseen rooms** ([BENCHMARKS.md](../BENCHMARKS.md#simulated-rooms-sionna-rt-presence-and-localisation-in-rooms-never-seen-in-training)).
+40 random rooms; 32 train and 8 test.
+
+- **Presence transfers:** AUC 1.0 in unseen rooms, all occupied samples detected, 0.4 % false
+  alarms.
+- **Static localisation with 2 Pis:** centre guess 1.52 m. Fingerprinting trained in other
+  rooms 1.61 m, back-projection + CNN 1.43 m, and fingerprinting with a same-room survey 1.30 m.
+- **Digital-twin "simulated site survey"** (step 6): **1.18 m, 40 % within 1 m**, against
+  1.77 m / 18 % for the centre guess in the same rooms; with 3 receivers 1.12 m / 45 %. This is
+  an upper bound in simulation, because the twin is the generator; step 3 will measure the real
+  gap.
+
+Next directions: track a *moving* person by Doppler (accurate in step 1), and measure the
+sim-to-real gap with a real capture.
+
 ## Status
 
 | Step | Status |
@@ -65,11 +133,12 @@ Tarang joined the **NVIDIA 6G Developer Program** to use **Sionna RT**, NVIDIA's
 | Get Aerial and Sionna access | ✅ Done |
 | Introduce Tarang on the Aerial Forum | ✅ Done |
 | Install Sionna and run the RT tutorials | ✅ Sionna RT 2.2.1 runs on CPU too; `sim/sionna_smoke.py` gives 256-subcarrier CSI for one link in ~1 s |
-| Single-link baseline (step 1) | ⬜ Next |
-| WiFi-style CSI conversion (step 2) | ⬜ |
-| Simulated vs. real comparison (step 3) | ⬜ |
-| Synthetic dataset in `sim/` (step 4) | ⬜ |
-| Sim-to-real benchmark (step 5) | ⬜ |
+| Single-link baseline (step 1) | ✅ `sim/step1_baseline.py`, validated against geometry |
+| WiFi-style CSI conversion (step 2) | ✅ `sim/step2_nexmon.py`, byte-exact Nexmon `.pcap` |
+| Simulated vs. real comparison (step 3) | 🟡 Tools ready (`sim/real_capture.py`, [protocol](SIM2REAL_PROTOCOL.md)); needs a capture with the Pis |
+| Synthetic dataset in `sim/` (step 4) | ✅ `sim/dataset.py`: 40 rooms × 120 positions × 3 receivers |
+| Sim-to-real benchmark (step 5) | 🟡 Benchmark in unseen simulated rooms done; the real half needs the step-3 capture |
+| Inverse modelling (step 6) | 🟡 Not differentiable in Sionna RT 2.2 (`RCSSolver`); done as a gradient-free "simulated site survey" (`sim/step6_twin_survey.py`) |
 | Post results to the forum thread | ⬜ |
 | GTC poster submission (next call) | ⬜ |
 

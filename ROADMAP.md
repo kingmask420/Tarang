@@ -21,8 +21,16 @@ Each problem comes with the baseline it has to beat; see [BENCHMARKS.md](BENCHMA
    infrastructure (SRS/PRS); passive reception of commercial downlink at this cost is the gap.
 6. **WiFi + LTE fusion.** Does adding the tower link improve presence and activity over the Pi
    links alone, especially when the WiFi links are quiet?
-7. **Sim-to-real with Sionna RT.** Train on ray-traced synthetic CSI (unlimited labels), test on
-   real Pi captures, and measure the gap. See [docs/NVIDIA_6G.md](docs/NVIDIA_6G.md).
+7. **Sim-to-real with Sionna RT.** The simulation side is done (`sim/`). Next, record one real
+   room with the Pis ([protocol](docs/SIM2REAL_PROTOCOL.md)) and measure the gap. Open
+   sub-problems:
+   - **Track motion, not position.** A standing person is not observable with 1 AP + 2 Pis at
+     80 MHz (BENCHMARKS.md), but Doppler from a walking person matches theory to 1.2 Hz. Build a
+     Doppler-based tracker on simulated walks.
+   - **Twin calibration.** Tune the twin's materials and device positions to the real empty-room
+     capture (step 6's simulated site survey depends on it).
+   - **Differentiable sensing targets.** Sionna RT 2.2's `RCSSolver` cannot be differentiated;
+     contribute an upstream fix or a local linearisation (Gauss–Newton over path lengths).
 8. **Few-link localisation.** Tomography with 2–6 links is coarse (~1 m). Multi-band, motion or
    learned priors?
 

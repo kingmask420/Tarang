@@ -1,0 +1,31 @@
+{
+  "fs_hz": 100.0,
+  "speed_mps": 1.0,
+  "fc_hz": 5210000000.0,
+  "bandwidth_mhz": 80,
+  "n_subcarriers": 256,
+  "range_resolution_m": 3.75,
+  "max_doppler_hz": 34.8,
+  "human3gpp_max_shadowing_db": 16.1,
+  "human3gpp_shadowing_at_dist_from_los_m": 0.07,
+  "human3gpp_shadowing_when_1m_from_los_db": -0.0,
+  "human3gpp_doppler_theory_hz": [
+    -15.6,
+    -8.1
+  ],
+  "human3gpp_doppler_peak_median_err_hz": 1.2,
+  "human3gpp_doppler_energy_within_3hz": 0.58,
+  "human3gpp_doppler_peaks_beyond_30hz": 0.0,
+  "human3gpp_echo_length_median_err_m": 1.09,
+  "box_max_shadowing_db": 17.6,
+  "box_shadowing_at_dist_from_los_m": 0.08,
+  "box_shadowing_when_1m_from_los_db": -0.0,
+  "box_doppler_theory_hz": [
+    -15.6,
+    -8.1
+  ],
+  "box_doppler_peak_median_err_hz": 12.6,
+  "box_doppler_energy_within_3hz": 0.06,
+  "box_doppler_peaks_beyond_30hz": 0.17,
+  "box_echo_length_median_err_m": 5.44
+}

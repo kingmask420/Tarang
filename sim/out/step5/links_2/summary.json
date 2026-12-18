@@ -1,0 +1,47 @@
+{
+  "links": [
+    0,
+    1
+  ],
+  "rooms_train": 32,
+  "rooms_test": 8,
+  "samples_test": 960,
+  "packets_per_position": 5,
+  "calibration_packets": 50,
+  "centre": {
+    "median_m": 1.52,
+    "mean_m": 1.52,
+    "p90_m": 2.4,
+    "within_1m": 0.255
+  },
+  "fingerprint_same_room": {
+    "median_m": 1.3,
+    "mean_m": 1.38,
+    "p90_m": 2.48,
+    "within_1m": 0.341
+  },
+  "fingerprint_new_room": {
+    "median_m": 1.61,
+    "mean_m": 1.7,
+    "p90_m": 2.82,
+    "within_1m": 0.208
+  },
+  "backproject": {
+    "median_m": 1.97,
+    "mean_m": 2.1,
+    "p90_m": 3.76,
+    "within_1m": 0.211
+  },
+  "bp_cnn": {
+    "median_m": 1.43,
+    "mean_m": 1.54,
+    "p90_m": 2.57,
+    "within_1m": 0.264
+  },
+  "cnn_train_seconds": 463,
+  "presence_auc": 1.0,
+  "presence_threshold_from_train": 0.0193,
+  "presence_tpr_test": 1.0,
+  "presence_fpr_test": 0.004,
+  "mean_room_area_m2": 22.5
+}

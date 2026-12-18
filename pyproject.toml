@@ -22,6 +22,7 @@ dependencies = [
 ml = ["torch>=2.0"]
 hardware = ["pyserial>=3.5", "pyrtlsdr>=0.3"]
 dev = ["pytest>=7", "httpx>=0.24"]
+sim = ["sionna-rt>=2.2", "matplotlib>=3.7", "torch>=2.0"]
 all = ["torch>=2.0", "pyserial>=3.5", "pyrtlsdr>=0.3", "pytest>=7", "httpx>=0.24"]
 
 [project.scripts]

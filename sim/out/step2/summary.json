@@ -1,0 +1,32 @@
+{
+  "crossing_80MHz_motion": 7.34,
+  "crossing_80MHz_presence": 50.29,
+  "lateral_80MHz_motion": 12.44,
+  "lateral_80MHz_presence": 38.27,
+  "header_check": {
+    "channel": 42,
+    "bandwidth_mhz": 80.0,
+    "rssi": -45,
+    "chip": "0x4345"
+  },
+  "empty_80MHz_motion": 1.0,
+  "empty_80MHz_presence": 1.08,
+  "motion_separation_80MHz": 7.3,
+  "crossing_40MHz_motion": 4.08,
+  "crossing_40MHz_presence": 26.08,
+  "lateral_40MHz_motion": 6.78,
+  "lateral_40MHz_presence": 28.59,
+  "empty_40MHz_motion": 1.0,
+  "empty_40MHz_presence": 1.08,
+  "motion_separation_40MHz": 4.1,
+  "crossing_20MHz_motion": 2.25,
+  "crossing_20MHz_presence": 10.28,
+  "lateral_20MHz_motion": 2.9,
+  "lateral_20MHz_presence": 18.32,
+  "empty_20MHz_motion": 0.97,
+  "empty_20MHz_presence": 1.06,
+  "motion_separation_20MHz": 2.3,
+  "roundtrip_max_abs_err_int16": 0.0,
+  "phase_error_rad_before_sanitize": 0.68,
+  "phase_error_rad_after_sanitize": 0.024
+}

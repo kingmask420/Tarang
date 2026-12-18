@@ -13,3 +13,6 @@ models/*.pt
 .DS_Store
 .idea/
 .vscode/
+sim/out/**/*.npz
+sim/out/**/*.pt
+sim/out/**/*.pcap

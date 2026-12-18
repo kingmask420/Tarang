@@ -76,3 +76,37 @@ and a two-stage activity → pose model. Reproduce with `tools/experiments/xsubj
 
 These rows are simulated and are not claims about real rooms. Real-capture rows will be added
 as the community records them.
+
+
+## Simulated rooms (Sionna RT): presence and localisation in rooms never seen in training
+
+Data: `sim/dataset.py` (tarang-sionna-v1). 40 domain-randomised rooms (3.5–7 × 3–5.5 m, ITU
+materials, furniture), one AP, a 3GPP TR 38.901 human at 120 random positions per room, 5.21 GHz
+at 80 MHz. Every sample goes through the Raspberry Pi chip model (noise, AGC, random phase,
+timing offset, int16), 5 packets per position, plus 50 empty-room calibration packets. 32
+rooms train and 8 test (every 5th room). Reproduce:
+`python sim/step5_benchmark.py --links 0,1` (and `--links 0,1,2`).
+
+| Method (median error / share within 1 m) | AP + 2 Pis | AP + 3 receivers |
+|---|---|---|
+| Guess the room centre | 1.52 m / 26 % | 1.52 m / 26 % |
+| Fingerprinting, surveyed in the same room | 1.30 m / 34 % | 1.18 m / 38 % |
+| Fingerprinting, trained in other rooms | 1.61 m / 21 % | 1.58 m / 24 % |
+| Physics back-projection (joint gain/timing/echo fit) | 1.97 m / 21 % | 1.90 m / 24 % |
+| Back-projection + CNN (trained on other rooms) | 1.43 m / 26 % | 1.41 m / 28 % |
+| Digital-twin "simulated site survey" (step 6, test rooms 4/9/14/19; centre baseline there: 1.77 m / 18 %) | **1.18 m / 40 %** | **1.12 m / 45 %** |
+| **Presence detection (empty vs. occupied)** | **AUC 1.000; 100 % detected, 0.4 % false alarms** | AUC 1.000; 100 %, 0.6 % |
+
+Findings:
+
+1. **Presence detection transfers to new rooms.** A threshold set on the training rooms detects
+   every occupied sample in the unseen rooms, with under 1 % false alarms.
+2. **A person standing still cannot be located with this hardware.** Nothing trained in other
+   rooms beats guessing the room centre by much. Even a site survey in the same room gives only
+   1.2–1.3 m. The chip's unknown gain and timing hide the part of the echo that looks like the
+   static channel. At 80 MHz (3.75 m resolution) in a 5 m room, that is most of it; and with two
+   receivers the echo ellipses also cross at a mirror point.
+3. **A simulated site survey is a promising alternative to a manual one,** but in simulation it
+   is an upper bound (the twin is the generator). Step 3, real captures, will measure the real gap.
+4. **What would help:** tracking motion instead of static position (Doppler, validated to 1.2 Hz
+   in step 1), more bandwidth (160 MHz), or multi-antenna receivers for angle of arrival.
