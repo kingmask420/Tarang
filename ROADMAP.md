@@ -21,7 +21,9 @@ Each problem comes with the baseline it has to beat; see [BENCHMARKS.md](BENCHMA
    infrastructure (SRS/PRS); passive reception of commercial downlink at this cost is the gap.
 6. **WiFi + LTE fusion.** Does adding the tower link improve presence and activity over the Pi
    links alone, especially when the WiFi links are quiet?
-7. **Few-link localisation.** Tomography with 2–6 links is coarse (~1 m). Multi-band, motion or
+7. **Sim-to-real with Sionna RT.** Train on ray-traced synthetic CSI (unlimited labels), test on
+   real Pi captures, and measure the gap. See [docs/NVIDIA_6G.md](docs/NVIDIA_6G.md).
+8. **Few-link localisation.** Tomography with 2–6 links is coarse (~1 m). Multi-band, motion or
    learned priors?
 
 ## Engineering milestones

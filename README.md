@@ -12,7 +12,7 @@
 the towers your phone uses, and mmWave radar, fused into one live 3D scene, with benchmarks you
 can rerun and a roadmap of open research problems.
 
-[Benchmarks](BENCHMARKS.md) · [Roadmap & open problems](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Hardware](docs/HARDWARE.md) · [Architecture](docs/ARCHITECTURE.md) · [How it was built (human + AI)](docs/AI_CONTRIBUTION.md)
+[Benchmarks](BENCHMARKS.md) · [Roadmap & open problems](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Hardware](docs/HARDWARE.md) · [Architecture](docs/ARCHITECTURE.md) · [How it was built (human + AI)](docs/AI_CONTRIBUTION.md) · [NVIDIA 6G / Sionna RT sim-to-real](docs/NVIDIA_6G.md)
 
 ![dashboard](docs/dashboard_sim.png)
 
